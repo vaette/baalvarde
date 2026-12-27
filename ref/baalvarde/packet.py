@@ -1,6 +1,6 @@
 """Bålvarde BV1 packet: check, encode, sign, decode, verify.
 
-Executable form of ../SPEC.md v0.1. Deterministic CBOR plus Ed25519.
+Executable form of ../SPEC.md v0.1 (reviewed, issue #1). Deterministic CBOR plus Ed25519.
 """
 
 from __future__ import annotations
@@ -23,10 +23,27 @@ EVENT_TEST = 0
 EVENT_DRONE_RF = 1
 EVENT_DRONE_RID = 2
 EVENT_UNKNOWN_RF = 3
+EVENT_IMSI_CATCHER = 4
+EVENT_SURVEILLANCE_RF = 5
+EVENT_TRACKER = 6
+
+# Event class values 7 and above are unassigned (SPEC.md section 3).
+VALID_EVENTS = (
+    EVENT_TEST,
+    EVENT_DRONE_RF,
+    EVENT_DRONE_RID,
+    EVENT_UNKNOWN_RF,
+    EVENT_IMSI_CATCHER,
+    EVENT_SURVEILLANCE_RF,
+    EVENT_TRACKER,
+)
 
 GEOHASH_ALPHABET = "0123456789bcdefghjkmnpqrstuvwxyz"
 MIN_GEOHASH = 4
 MAX_GEOHASH = 6
+
+# 128-bit fingerprint: trust in the network outranks airtime (SPEC.md 3.2).
+FINGERPRINT_LEN = 16
 
 PAST_WINDOW_S = 600
 FUTURE_WINDOW_S = 300
@@ -51,7 +68,7 @@ class Packet:
         """Validate fields per SPEC.md section 3.3. Raises BaalvardeError."""
         if self.type not in (TYPE_ALERT, TYPE_ALL_CLEAR, TYPE_HEARTBEAT):
             raise BaalvardeError("unknown type")
-        if self.event not in (EVENT_TEST, EVENT_DRONE_RF, EVENT_DRONE_RID, EVENT_UNKNOWN_RF):
+        if self.event not in VALID_EVENTS:
             raise BaalvardeError("unknown event class")
         if not (MIN_GEOHASH <= len(self.area) <= MAX_GEOHASH):
             raise BaalvardeError("area must be a 4-6 character geohash")
@@ -61,8 +78,8 @@ class Packet:
             raise BaalvardeError("conf must be 0-100")
         if not (0 <= self.nonce < 2**32):
             raise BaalvardeError("nonce must be a uint32")
-        if len(self.fp) != 8:
-            raise BaalvardeError("fingerprint must be 8 bytes")
+        if len(self.fp) != FINGERPRINT_LEN:
+            raise BaalvardeError("fingerprint must be 16 bytes")
         if self.sig and len(self.sig) != 64:
             raise BaalvardeError("signature must be 64 bytes")
 
@@ -110,7 +127,7 @@ class Packet:
 
     def verify_with(self, public_key: bytes) -> bool:
         """True if fp matches the key and the signature verifies (SPEC.md 3.1)."""
-        if len(self.fp) != 8 or len(self.sig) != 64:
+        if len(self.fp) != FINGERPRINT_LEN or len(self.sig) != 64:
             return False
         if fingerprint_of(public_key) != self.fp:
             return False
