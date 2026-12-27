@@ -4,18 +4,18 @@ Bålvarde rides on meshes it does not own. The bridge layer is a single human-re
 
 ## The line
 
-    VAETTE-VARSEL v1 ALERT DRONE_RF u4pp 1735227120 70 1a2b3c4d 9cK3-vX7...base64url
+    VAETTE-VARSEL v1 ALERT IMSI_CATCHER u4pp 1735227120 70 1a2b3c4d5e6f7081 9cK3-vX7...base64url
 
 Exactly nine space-separated ASCII fields:
 
 1. The literal VAETTE-VARSEL
 2. v1 — format version
 3. type: ALERT | CLEAR | TEST
-4. event: DRONE_RF | DRONE_RID | RF_UNKNOWN | TEST
+4. event: DRONE_RF | DRONE_RID | RF_UNKNOWN | IMSI_CATCHER | SURVEILLANCE_RF | TRACKER | TEST
 5. area — coarse geohash, 4-6 characters (same rules as SPEC.md section 3)
 6. ts — unix seconds
 7. conf — 0-100
-8. fp — sender fingerprint, 8 lowercase hex characters
+8. fp — sender fingerprint, 16 lowercase hex characters (SHA-256 of the public key, first 16 bytes, per SPEC.md section 3.2)
 9. sig — 86-character base64url (no padding) Ed25519 signature
 
 ## What is signed
@@ -26,7 +26,7 @@ The same packet always produces the same line: senders MUST NOT reorder, reforma
 
 ## Length budget
 
-The line is about 60 bytes plus 86 for the signature: under 150 bytes, comfortably inside a Meshtastic text message (about 230 bytes at LONG_FAST). Stay under 200 bytes; if a future version needs more, it must define its own compression, not borrow airtime.
+The line is about 70 bytes plus 86 for the signature: still under 200 bytes, comfortably inside a Meshtastic text message (about 230 bytes at LONG_FAST). Stay under 200 bytes; if a future version needs more, it must define its own compression, not borrow airtime.
 
 ## Sending rules (normative)
 

@@ -22,7 +22,15 @@ from baalvarde.packet import TYPE_ALERT
 PREFIX = "VAETTE-VARSEL"
 VERSION_TOKEN = "v1"
 TYPES = {1: "ALERT", 2: "CLEAR", 3: "TEST"}
-EVENTS = {1: "DRONE_RF", 2: "DRONE_RID", 3: "RF_UNKNOWN", 0: "TEST"}
+EVENTS = {
+    1: "DRONE_RF",
+    2: "DRONE_RID",
+    3: "RF_UNKNOWN",
+    4: "IMSI_CATCHER",
+    5: "SURVEILLANCE_RF",
+    6: "TRACKER",
+    0: "TEST",
+}
 
 
 def canonical_line(type_name, event_name, area, ts, conf, fp_hex):

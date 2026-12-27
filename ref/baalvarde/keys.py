@@ -17,8 +17,13 @@ def new_signing_key(seed: bytes | None = None) -> SigningKey:
 
 
 def fingerprint_of(public_key: bytes) -> bytes:
-    """SHA-256(public key), first 8 bytes. See SPEC.md section 3.2."""
-    return hashlib.sha256(public_key).digest()[:8]
+    """SHA-256(public key), first 16 bytes (128-bit). See SPEC.md section 3.2.
+
+    The length is deliberate: trust in the network outranks airtime, so both
+    accidental collisions and deliberate fingerprint impersonation must be
+    computationally infeasible (issue #1).
+    """
+    return hashlib.sha256(public_key).digest()[:16]
 
 
 def sign_bytes(signing_key: SigningKey, data: bytes) -> bytes:
