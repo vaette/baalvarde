@@ -21,12 +21,12 @@ The deal is deliberate: we pay for the free ride by making the warning readable 
 
 ## Status
 
-**v0.1 draft.** The wire format will change before 1.0. Do not deploy anything on a public mesh before reading [CITIZEN.md](CITIZEN.md).
+**v0.1, reviewed** (issue #1): fields and semantics are settled, including event classes for drone, IMSI-catcher, RF-surveillance and tracking-tag warnings. Test vectors (issue #2) will pin the exact bytes. Do not deploy anything on a public mesh before reading [CITIZEN.md](CITIZEN.md).
 
 ## Repository layout
 
     README.md            this file
-    SPEC.md              BV1 native packet format (draft v0.1)
+    SPEC.md              BV1 native packet format (v0.1, reviewed)
     BRIDGE.md            plain-text grammar for Meshtastic/MeshCore
     CITIZEN.md           mesh citizenship contract (normative)
     LICENSE              Apache-2.0
