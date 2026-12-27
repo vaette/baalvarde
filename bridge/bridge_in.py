@@ -22,7 +22,15 @@ from baalvarde.keys import KeyDirectory
 PREFIX = "VAETTE-VARSEL"
 VERSION_TOKEN = "v1"
 TYPES = {"ALERT": 1, "CLEAR": 2, "TEST": 3}
-EVENTS = {"DRONE_RF": 1, "DRONE_RID": 2, "RF_UNKNOWN": 3, "TEST": 0}
+EVENTS = {
+    "DRONE_RF": 1,
+    "DRONE_RID": 2,
+    "RF_UNKNOWN": 3,
+    "IMSI_CATCHER": 4,
+    "SURVEILLANCE_RF": 5,
+    "TRACKER": 6,
+    "TEST": 0,
+}
 
 
 def parse(line):
